@@ -8,10 +8,10 @@ static int error;
 static int32_t activate(const cube_host_v1 *h) {
     if (!h || h->abi != 1 || h->size < sizeof(*service)) return -71;
     const cube_maintenance_host_v1 *s = (const void *)h;
-    if (!s->idle_backoff || !s->terminal.settings.read_config ||
-        !s->terminal.settings.write_config || !h->redraw) return -71;
+    if (!s->idle_backoff || !s->input.terminal.settings.read_config ||
+        !s->input.terminal.settings.write_config || !h->redraw) return -71;
     uint8_t value = 0;
-    int n = s->terminal.settings.read_config(h->owner, &value, 1);
+    int n = s->input.terminal.settings.read_config(h->owner, &value, 1);
     if (n != -2 && (n != 1 || value > 1)) return -5;
     if (value && s->idle_backoff(h->owner, 1) < 0) return -16;
     service = s;
@@ -40,7 +40,7 @@ static int32_t event(uint32_t page, uint32_t action) {
     uint8_t next = !enabled;
     error = service->idle_backoff(host->owner, next);
     if (!error) {
-        error = service->terminal.settings.write_config(host->owner, &next, 1);
+        error = service->input.terminal.settings.write_config(host->owner, &next, 1);
         if (error) service->idle_backoff(host->owner, enabled);
         else enabled = next;
     }

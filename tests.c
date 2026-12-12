@@ -16,7 +16,7 @@ static int32_t set(uint32_t o,uint32_t v) { assert(o==8); current=v; return 0; }
 static void redraw(uint32_t o) { assert(o==8); }
 int main(void) {
     cube_maintenance_host_v1 h={.idle_backoff=set};
-    cube_settings_host_v1 *s=&h.terminal.settings;
+    cube_settings_host_v1 *s=&h.input.terminal.settings;
     s->read_config=load; s->write_config=save;
     cube_host_v1 base={.abi=1,.owner=8,.redraw=redraw};
     assert(activate(&base)<0);
