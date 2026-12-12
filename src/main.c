@@ -48,6 +48,6 @@ static int32_t event(uint32_t page, uint32_t action) {
     return 0;
 }
 const cube_plugin_v1 cube_plugin = {
-    sizeof(cube_plugin_v1), CUBE_DESCRIPTOR_MAGIC, 1, "power_saver", 1,
+    sizeof(cube_plugin_v1), CUBE_DESCRIPTOR_MAGIC, 1, "ultra_power_saver", 1,
     activate, deactivate, title, render, event
 };
